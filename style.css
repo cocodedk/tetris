@@ -7,20 +7,19 @@
   --muted: #8a90b8;
   --accent: #5ee3ff;
   --side: clamp(64px, 18vw, 140px);
-  /* Reserve the frame's own rendered height so the board never overlaps or scrolls under it.
-     One flat value, not a breakpoint: measured 320-1440px, the head steps 55px/71px and the
-     foot varies 67-119px by width and language, so these cover the worst case throughout. */
+  /* Reserve the frame's own rendered height above the board, and below it a strip where the
+     about section starts, so its heading shows under the board and hints that the page scrolls.
+     One flat value, not a breakpoint: measured 320-1440px, the head steps 55px/71px. */
   --header: 76px;
-  --footer: 128px;
+  --below: 128px;
 }
 
 /* The cocode.dk frame has no column to line up with here — the board is full-bleed, not a
    fixed-width text column — so it keeps its own default centred width. */
 
+html { overflow-x: hidden; } /* the page scrolls down to the about section, never sideways */
 html, body {
   margin: 0;
-  height: 100%;
-  overflow: hidden;
   background: var(--bg);
   color: var(--text);
   font: 16px/1.4 system-ui, sans-serif;
@@ -36,8 +35,8 @@ html, body {
   justify-content: center;
   align-items: start;
   gap: 8px;
-  height: calc(100vh - var(--header) - var(--footer));
-  height: calc(100dvh - var(--header) - var(--footer));
+  height: calc(100vh - var(--header) - var(--below));
+  height: calc(100dvh - var(--header) - var(--below));
   padding: 8px;
 }
 
@@ -72,7 +71,7 @@ html, body {
 .board-wrap {
   position: relative;
   aspect-ratio: 10 / 22;
-  height: min(calc(100dvh - 16px - var(--header) - var(--footer)),calc((100vw - 2 * var(--side) - 32px) * 2.2));
+  height: min(calc(100dvh - 16px - var(--header) - var(--below)),calc((100vw - 2 * var(--side) - 32px) * 2.2));
   touch-action: none;
 }
 
@@ -129,3 +128,26 @@ html, body {
 @keyframes fade-in { from { opacity: 0; } }
 
 .lang { color: var(--accent); font-size: 0.9rem; }
+
+.about {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 16px 16px 40px;
+  line-height: 1.6;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.about h2 { margin: 0 0 8px; font-size: 1.4rem; color: var(--accent); }
+.about h3 { margin: 24px 0 6px; font-size: 1.05rem; }
+.about p { margin: 0 0 12px; }
+.about ul { margin: 0 0 12px; padding-inline-start: 1.2rem; }
+.about .play { margin-top: 24px; }
+.about .play a {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+  text-decoration: none;
+}
