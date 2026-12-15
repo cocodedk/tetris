@@ -70,7 +70,16 @@ test('every canvas is an image with a translated aria-label', () => {
 test('the pages have the same structure apart from their head, links and frame', () => {
   const body = (html) => html.slice(html.indexOf('<body>'))
     .replace(/<a class="lang"[^>]*>[^<]*<\/a>/g, '')
+    .replace(/<section class="about">[\s\S]*?<\/section>/, '')
     .replace(/<cocode-head[\s\S]*?<\/cocode-head>/, '')
     .replace(/<cocode-foot[\s\S]*?<\/cocode-foot>/, '');
   for (const html of [fa, es]) assert.equal(body(html), body(en));
+});
+
+test('every page has an about section of at least 200 words with a link back to the game', () => {
+  for (const html of [en, fa, es]) {
+    const about = html.match(/<section class="about">([\s\S]*?)<\/section>/)[1];
+    assert.ok(about.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length >= 200);
+    assert.ok(about.includes('<p class="play"><a href="#top">'));
+  }
 });
