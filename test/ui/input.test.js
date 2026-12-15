@@ -66,6 +66,19 @@ test('keys the game does not accept now do nothing and keep their default', () =
   assert.deepEqual(actions, ['pause']);
 });
 
+test('a key that is only swallowed keeps the page still but plays nothing and is never held', () => {
+  const target = new EventTarget();
+  const actions = [];
+  let swallowing = true;
+  const kb = createKeyboard(target, { accepts: () => false, swallows: () => swallowing, onAction: (a) => actions.push(a) });
+  assert.equal(fire(target, 'keydown', { code: 'ArrowDown', repeat: false }).defaultPrevented, true);
+  assert.equal(fire(target, 'keydown', { code: 'Space', repeat: false }).defaultPrevented, true);
+  kb.update(500);
+  assert.deepEqual(actions, []);
+  swallowing = false;
+  assert.equal(fire(target, 'keydown', { code: 'Space', repeat: false }).defaultPrevented, false);
+});
+
 function touch() {
   const surface = new EventTarget();
   surface.getBoundingClientRect = () => ({ width: 300 }); // 30 px cells

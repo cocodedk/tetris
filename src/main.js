@@ -73,8 +73,8 @@ function perform(action) {
 
 // The page scrolls now, so from top-out until the game-over screen appears the game keys stay
 // swallowed: a player still pressing Space or Down must not jump the page away from the board.
-const swallowsKeys = () => mode === 'over' && !overShown;
-const keyboard = createKeyboard(window, { accepts: (action) => accepts(action) || swallowsKeys(), onAction: perform });
+const swallows = () => mode === 'over' && !overShown;
+const keyboard = createKeyboard(window, { accepts, swallows, onAction: perform });
 createTouch($('board').parentElement, { accepts, onAction: perform });
 
 function pad(id, action) {
